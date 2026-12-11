@@ -48,17 +48,29 @@ There are several tools online you can use, I'd recommend [Draw.io](https://www.
 
 **HINT:** You do not need to create any data for this prompt. This is a conceptual model only. 
 
+![Bookstore data model](Bookstore%20Data%20Model%20-%20Isaac%20Nikolai%20Fox.png)
+
 #### Prompt 2
 We want to create employee shifts, splitting up the day into morning and evening. Add this to the ERD.
+
+![Bookstore with employee shifts](Bookstore%20With%20Employee%20Shifts%20-%20Isaac%20Nikolai%20Fox.png)
 
 #### Prompt 3
 The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? 
 
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
-```
-Your answer...
-```
+**Type 1: Overwrite the address**
+
+In this first case, I’d set up a CUSTOMER_ADDRESS table with customer_id, street_address, city, and postal_code. customer_id would be the main (primary) key here and linked to the CUSTOMER table.
+
+This means that if a customer moves, I could in theory update their existing row with the new address. This means one address per customer, but you would lose their old address this way.
+
+**Type 2: Keep the address history**
+
+To keep the address history intact, I would create a CUSTOMER_ADDRESS table with address_id, customer_id, street_address, city, postal_code, valid_from, and valid_to. Here, address_id would be the primary key - because this way a customer could have multiple address records linked to them
+
+the customer_id would link each record to the CUSTOMER table. When one of them moves, I add an end date in valid_to for their old address, then add a new row for their new address. valid_to would equal NULL for the current address, which tells you this address is current. With this structure you can see the old address, the current address, and when the changeover happened.
 
 ***
 
